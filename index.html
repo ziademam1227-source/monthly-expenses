@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7f5"><meta name="description" content="A simple monthly income, expenses and savings tracker">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Monthly Expenses">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css">
+  <title>Monthly Expenses</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brandmark">▤</div><div><strong>Monthly Expenses</strong><small>Personal finance tracker</small></div></div><div class="sync-wrap"><span id="network" class="status-dot"></span><span id="syncStatus">Local data</span><button id="syncBtn" class="button button-quiet">Save / Sync</button></div></header>
+<main class="container">
+  <section class="month-row"><div><label for="monthSelect">MONTH</label><select id="monthSelect"></select></div><button id="newMonthBtn" class="button button-outline">＋ New month</button></section>
+  <section class="hero"><div><span class="eyebrow">REMAINING TO SPEND</span><div class="hero-amount" id="remaining">0.00 <small>EGP</small></div><p id="budgetHint">Your available spending balance</p></div><div class="hero-icon">↗</div></section>
+  <section class="metrics">
+    <article class="metric"><span>Monthly income</span><strong id="incomeMetric">0 EGP</strong></article>
+    <article class="metric"><span>Savings</span><strong id="savingsMetric">0 EGP</strong></article>
+    <article class="metric"><span>Available budget</span><strong id="budgetMetric">0 EGP</strong></article>
+    <article class="metric"><span>Total expenses</span><strong id="expensesMetric">0 EGP</strong></article>
+  </section>
+  <section class="panel"><div class="panel-heading"><div><h2>Monthly plan</h2><p>Income and savings are independent for each month.</p></div></div><div class="two-fields"><label>Monthly income <div class="money-input"><input id="income" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00"><span>EGP</span></div></label><label>Savings <div class="money-input"><input id="savings" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00"><span>EGP</span></div></label></div><div class="progress-block"><div class="progress-label"><span>Expenses / income</span><strong id="expensePct">0%</strong></div><div class="progress"><i id="expenseBar"></i></div><div class="progress-label second"><span>Savings / income</span><strong id="savingsPct">0%</strong></div><div class="progress savings-progress"><i id="savingsBar"></i></div></div></section>
+  <section class="panel"><div class="panel-heading"><div><h2>Fixed expenses</h2><p>Recurring costs for this month.</p></div><button id="addFixed" class="button button-outline">＋ Add category</button></div><div id="fixedList" class="expense-list"></div><div class="list-total"><span>Fixed expenses total</span><strong id="fixedTotal">0 EGP</strong></div></section>
+  <section class="panel"><div class="panel-heading"><div><h2>Variable expenses</h2><p>Track day-to-day spending.</p></div><button id="addVariable" class="button button-primary">＋ Add expense</button></div><div id="variableList" class="expense-list"></div><div class="list-total"><span>Variable expenses total</span><strong id="variableTotal">0 EGP</strong></div></section>
+  <section class="panel summary-panel"><div class="panel-heading"><div><h2>Monthly summary</h2><p>Calculated from all expenses, whether paid or unpaid.</p></div></div><div class="summary-line"><span>Available spending budget</span><strong id="sBudget">0 EGP</strong></div><div class="summary-line"><span>Fixed expenses</span><strong id="sFixed">0 EGP</strong></div><div class="summary-line"><span>Variable expenses</span><strong id="sVariable">0 EGP</strong></div><div class="summary-line"><span>Total expenses</span><strong id="sExpenses">0 EGP</strong></div><div class="summary-line final-line"><span>Remaining to spend</span><strong id="sRemaining">0 EGP</strong></div><div id="overspend" class="warning" hidden>Overspending: expenses are greater than your available spending budget.</div></section>
+  <section class="panel tools-panel"><div><h2>Data & backup</h2><p>Export a JSON backup or restore a previous backup.</p></div><div class="tool-buttons"><button id="exportBtn" class="button button-outline">Export backup</button><label class="button button-outline file-button">Import backup<input id="importFile" type="file" accept="application/json"></label></div><div class="connection"><label for="gasUrl">Google Apps Script Web App URL</label><input id="gasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"><button id="saveUrl" class="button button-quiet">Save URL</button></div><small class="muted">Changes are stored on this device first. Google Sheets sync requires a deployed Apps Script endpoint.</small></section>
+  <footer>Monthly Expenses · Your data, your decisions.</footer>
+</main>
+<template id="expenseTemplate"><div class="expense-row"><input class="expense-name" type="text" aria-label="Expense name"><div class="money-input amount-wrap"><input class="expense-amount" type="text" inputmode="decimal" placeholder="0.00" aria-label="Amount"><span>EGP</span></div><label class="paid-toggle"><input class="expense-paid" type="checkbox"><span>Paid</span></label><button class="delete-btn" type="button" aria-label="Delete expense">×</button></div></template>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
